@@ -16,7 +16,10 @@ const PromoHeader = ({ texto }: { texto: string }) => {
       className="group overflow-hidden bg-surface-promo py-2 text-promo text-foreground-promo uppercase"
       role="marquee"
     >
-      <div aria-hidden="true" className="mask-x-from-5 mask-x-to-0 motion-reduce:hidden">
+      <div
+        aria-hidden="true"
+        className="mask-[linear-gradient(to_right,transparent,black_1.25rem,black_calc(100%_-_1.25rem),transparent)] motion-reduce:hidden"
+      >
         <div className="flex w-max min-w-[200%] motion-safe:animate-marquee motion-safe:will-change-transform group-hover:[animation-play-state:paused]">
           <MarqueeSegment texto={texto} />
           <MarqueeSegment texto={texto} />
