@@ -2,24 +2,32 @@ const REPEAT_COUNT = 6;
 
 function MarqueeSegment({ texto }: { texto: string }) {
   return (
-    <span className="flex items-center gap-6 text-foreground-promo text-promo uppercase whitespace-nowrap" aria-hidden="true">
+    <div className="flex flex-1 items-center justify-around gap-8 px-4 whitespace-nowrap">
       {Array.from({ length: REPEAT_COUNT }, (_, i) => (
-        <span key={i} className="inline-flex items-center gap-3">
-          <span className="leading-none">{texto}</span>
-        </span>
+        <span key={i}>{texto}</span>
       ))}
-    </span>
+    </div>
   );
 }
 
 const PromoHeader = ({ texto }: { texto: string }) => {
   return (
-    <div className="relative bg-surface-promo overflow-hidden py-2 before:absolute before:left-0 before:top-0 before:bottom-0 before:w-[8%] before:bg-linear-to-r before:from-surface-promo before:to-transparent before:z-10 after:absolute after:right-0 after:top-0 after:bottom-0 after:w-[8%] after:bg-linear-to-l after:from-surface-promo after:to-transparent after:z-10" role="marquee">
-      <div className="animate-marquee flex w-max will-change-transform motion-reduce:animate-none motion-reduce:w-auto motion-reduce:justify-center motion-reduce:mx-auto motion-reduce:px-6">
-        <MarqueeSegment texto={texto} />
-        <MarqueeSegment texto={texto} />
+    <div
+      className="group overflow-hidden bg-surface-promo py-2 text-promo text-foreground-promo uppercase"
+      role="marquee"
+    >
+      <div
+        aria-hidden="true"
+        className="mask-[linear-gradient(to_right,transparent,black_1.25rem,black_calc(100%_-_1.25rem),transparent)] motion-reduce:hidden"
+      >
+        <div className="flex w-max min-w-[200%] motion-safe:animate-marquee motion-safe:will-change-transform group-hover:[animation-play-state:paused]">
+          <MarqueeSegment texto={texto} />
+          <MarqueeSegment texto={texto} />
+        </div>
       </div>
-      <span className="sr-only">{texto}</span>
+      <span className="sr-only motion-reduce:not-sr-only motion-reduce:block motion-reduce:px-4 motion-reduce:text-center motion-reduce:wrap-anywhere">
+        {texto}
+      </span>
     </div>
   );
 };
